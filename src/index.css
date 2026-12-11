@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom retro desktop styles */
+.mac-window-shadow {
+  box-shadow: 0 20px 40px -15px rgba(45, 36, 36, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.butter-card-shadow {
+  box-shadow: 0 16px 32px -8px rgba(110, 48, 62, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.folder-tab-shadow {
+  box-shadow: 0 -4px 12px rgba(90, 35, 48, 0.08);
+}
+
+/* Floating animation for sparkles and doodles */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes pulseStar {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentle 6s ease-in-out 1.5s infinite;
+}
+
+.animate-star {
+  animation: pulseStar 3s ease-in-out infinite;
+}
+
+/* Hide standard cursor when custom retro cursor is active on desktop, preserving text cursor for editable fields */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+    cursor: none !important;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+/* Custom stylish scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #E892A2;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFF3C7;
+  border-radius: 9999px;
+  border: 2px solid #E892A2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFE8A3;
+}
