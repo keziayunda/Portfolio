@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, MousePointer, Sparkles, ChevronDown } from 'lucide-react';
 import { PortfolioCategory, ProjectItem } from '../types';
 import { PROJECTS } from '../data/portfolioData';
+import { getFolderHref, isModifiedLinkClick } from '../utils/navigation';
 
 interface PortfolioArchiveProps {
   activeTab: PortfolioCategory;
@@ -61,15 +62,26 @@ export const PortfolioArchive: React.FC<PortfolioArchiveProps> = ({
         </div>
 
         {/* Retro Folder Tabs Bar - 5 Folders with wrapping */}
-        <div className="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-4 border-b-2 border-[#2D2424]/15">
+        <div
+          role="tablist"
+          aria-label="Selected Works folders"
+          className="flex flex-wrap items-end gap-1.5 sm:gap-2 px-2 sm:px-4 border-b-2 border-[#2D2424]/15"
+        >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const count = PROJECTS.filter((p) => p.category === tab.id).length;
 
             return (
-              <button
+              <a
                 key={tab.id}
-                onClick={() => onTabChange(tab.id)}
+                href={getFolderHref(tab.id)}
+                role="tab"
+                aria-selected={isActive}
+                onClick={(event) => {
+                  if (isModifiedLinkClick(event)) return;
+                  event.preventDefault();
+                  onTabChange(tab.id);
+                }}
                 className={`relative px-3.5 sm:px-5 py-2.5 sm:py-3.5 rounded-t-2xl font-display text-xs sm:text-sm md:text-base font-bold transition-all duration-200 flex items-center gap-1.5 sm:gap-2 group whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#FFF3C7] text-[#2D2424] border-t-2 border-x-2 border-[#2D2424]/15 shadow-md -mb-0.5 z-10'
@@ -94,7 +106,7 @@ export const PortfolioArchive: React.FC<PortfolioArchiveProps> = ({
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </div>
@@ -104,7 +116,7 @@ export const PortfolioArchive: React.FC<PortfolioArchiveProps> = ({
           <div>
 
             {/* Animated Project Grid */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={activeTab}
                 initial={{ opacity: 0, y: 15 }}

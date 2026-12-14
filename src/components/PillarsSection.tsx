@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { PILLARS } from '../data/portfolioData';
 import { Check, ArrowRight } from 'lucide-react';
+import { getFolderHref, isModifiedLinkClick } from '../utils/navigation';
 
 interface PillarsSectionProps {
   onSelectCategory: (category: 'social' | 'web' | 'systems') => void;
@@ -89,11 +90,12 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onSelectCategory
 
                 {/* Footer action to jump to relevant projects (approx 28-32px from final item) */}
                 <div className="mt-7 pt-4 border-t border-[#2D2424]/10">
-                  <button
-                    onClick={() => {
+                  <a
+                    href={getFolderHref(categoryMap[pillar.number] || 'social')}
+                    onClick={(e) => {
+                      if (isModifiedLinkClick(e)) return;
+                      e.preventDefault();
                       onSelectCategory(categoryMap[pillar.number] || 'social');
-                      const worksEl = document.getElementById('works');
-                      if (worksEl) worksEl.scrollIntoView({ behavior: 'smooth' });
                     }}
                     className="w-full py-2.5 px-4 bg-[#FFFFFF] hover:bg-[#FDE047] text-[#2D2424] font-semibold rounded-2xl text-xs sm:text-sm border border-[#2D2424]/10 transition-colors flex items-center justify-center gap-1.5 group/btn shadow-sm"
                   >
@@ -101,7 +103,7 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onSelectCategory
                       View {pillar.title} Projects
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />
-                  </button>
+                  </a>
                 </div>
               </motion.div>
             );

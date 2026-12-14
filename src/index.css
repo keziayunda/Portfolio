@@ -9,6 +9,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 92px;
     font-family: var(--font-body);
   }
 }

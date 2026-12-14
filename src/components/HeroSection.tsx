@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowDown, ArrowRight, Sparkles, Compass, Briefcase, GraduationCap } from 'lucide-react';
 import { STATS } from '../data/portfolioData';
 import keziaHeroImg from '../assets/images/kezia-hero.png';
+import { getSectionHref, isModifiedLinkClick } from '../utils/navigation';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
@@ -207,22 +208,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreWork, onReadS
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 sm:mt-8"
         >
           {/* Butter cream pill button */}
-          <button
-            onClick={onExploreWork}
+          <a
+            href={getSectionHref('works')}
+            onClick={(e) => {
+              if (isModifiedLinkClick(e)) return;
+              e.preventDefault();
+              onExploreWork();
+            }}
             className="w-full sm:w-auto px-7 py-3.5 bg-[#FFF3C7] text-[#2D2424] font-bold rounded-full text-sm sm:text-base border-2 border-[#2D2424]/10 hover:bg-[#FFE8A3] transition-all transform hover:-translate-y-1 active:translate-y-0 shadow-lg flex items-center justify-center gap-2 group"
           >
             <span>Explore My Work</span>
             <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
-          </button>
+          </a>
 
           {/* Soft text link */}
-          <button
-            onClick={onReadStory}
+          <a
+            href={getSectionHref('about')}
+            onClick={(e) => {
+              if (isModifiedLinkClick(e)) return;
+              e.preventDefault();
+              onReadStory();
+            }}
             className="w-full sm:w-auto px-6 py-3.5 text-[#FFFFFF] font-semibold text-sm sm:text-base hover:text-[#FFF3C7] transition-colors flex items-center justify-center gap-2 group"
           >
             <span>Read My Story</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          </a>
         </motion.div>
 
         {/* Proof & Reliability Bar */}

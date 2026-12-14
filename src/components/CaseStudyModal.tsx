@@ -54,6 +54,7 @@ import { ShortFormVideoShowcase } from './ShortFormVideoShowcase';
 import { VideoScriptResultShowcase } from './VideoScriptResultShowcase';
 import { AiCommercialShowcase } from './AiCommercialShowcase';
 import { AiCharacterShowcase } from './AiCharacterShowcase';
+import { getSectionHref, isModifiedLinkClick } from '../utils/navigation';
 
 interface CaseStudyModalProps {
   project: ProjectItem | null;
@@ -2995,8 +2996,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 >
                   Close Window
                 </button>
-                <button
-                  onClick={() => {
+                <a
+                  href={getSectionHref('contact')}
+                  onClick={(e) => {
+                    if (isModifiedLinkClick(e)) return;
+                    e.preventDefault();
                     onClose();
                     onContactClick();
                   }}
@@ -3010,7 +3014,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         : 'Discuss This Project'}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
