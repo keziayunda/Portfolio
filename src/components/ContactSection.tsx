@@ -258,6 +258,10 @@ export const ContactSection: React.FC = () => {
                 <Send className="w-4 h-4" />
                 <span>Send Inquiry</span>
               </button>
+
+              <p className="!mt-2.5 text-center text-xs text-[#2D2424]/65 leading-relaxed">
+                If you don’t receive a confirmation email, please check your spam folder. Thank you!
+              </p>
             </form>
           </div>
         </motion.div>
