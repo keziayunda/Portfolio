@@ -41,31 +41,31 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     number: '01',
     title: 'Discover & scope',
     description:
-      'I learn what you want to achieve, review what’s already in place, and agree with you on what I’ll deliver, when, and who needs to be involved.',
+      'I review your current content, website, or tools before our call, then we talk through what’s working, where you need support, and what I’ll deliver and when.',
   },
   {
     number: '02',
     title: 'Strategy & planning',
     description:
-      'I turn the brief into a plan we can work from, whether that’s a content strategy, a visual concept, a website outline, or a workflow map.',
+      'I use audience research, competitor reviews, or a walkthrough of your current process to decide what to prioritize and turn those findings into a plan.',
   },
   {
     number: '03',
     title: 'Create & build',
     description:
-      'Depending on the project, I write and repurpose content, design visuals, edit short-form videos, build web pages, or set up tools for tracking and reporting.',
+      'I put the plan into practice by writing and designing content, editing short videos, building web pages, or setting up HubSpot.',
   },
   {
     number: '04',
     title: 'Review & deliver',
     description:
-      'I check the work before sharing it, revise it based on your feedback, and get your approval before publishing, launching, or handing it over.',
+      'I check the work against the brief, make revisions based on your feedback, and get your approval before it goes live or I hand it over.',
   },
   {
     number: '05',
     title: 'Results & next steps',
     description:
-      'For ongoing projects, I share what went live, what we learned, and what I’d adjust next. For one-off projects, I provide a short guide so your team can use and maintain the finished work.',
+      'Each monthly report tracks the KPIs we agreed on and shows how your social media performance and growth support your business goals.',
   },
 ];
 
@@ -274,7 +274,7 @@ export const SystemsDeepDive: React.FC<SystemsDeepDiveProps> = () => {
             Behind the Work
           </h2>
           <p className="text-base sm:text-lg text-[#FFFFFF]/90 font-normal leading-relaxed">
-            How I work with clients, from the first conversation to delivery and follow-up.
+            What happens after you send an inquiry, and what you can expect at each step.
           </p>
         </motion.div>
 
