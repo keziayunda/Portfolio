@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText('keziayunda17@gmail.com');
+    navigator.clipboard.writeText('keziayunda3@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -43,8 +43,8 @@ export const ContactSection: React.FC = () => {
   const contactCards = [
     {
       title: 'Email',
-      value: 'keziayunda17@gmail.com',
-      href: 'mailto:keziayunda17@gmail.com',
+      value: 'keziayunda3@gmail.com',
+      href: 'mailto:keziayunda3@gmail.com',
       icon: <Mail className="w-5 h-5 text-[#E892A2]" />,
       actionLabel: 'Send Email',
       canCopy: true,
